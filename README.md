@@ -45,6 +45,36 @@ The computer processes webcam frames in HSV color space, identifies the selected
 
 This is a completed educational prototype, not an industrial robot or a fully autonomous sorting system. Grasping requires operator input, and reliable tracking depends on lighting, camera placement and mechanical calibration.
 
-## Source code and demonstration
+## Repository structure
 
-The final hardware prototype has been completed. The Python and Arduino source files, detailed setup instructions and demonstration media have not yet been published in this repository.
+- [Arduino firmware](arduino/robot_arm/robot_arm.ino)
+- [Python vision controller](python/color_tracking.py)
+- [Python dependencies](requirements.txt)
+- [English project report](docs/project-report.md)
+
+## Setup
+
+1. Open the Arduino sketch in Arduino IDE and upload it to the Nano.
+2. Connect the webcam and Nano to the computer. Use a suitable external servo supply with a common ground.
+3. Install the Python dependencies: `python -m pip install -r requirements.txt`.
+4. Set `PORT` and `CAMERA` in the Python controller to match your system.
+5. Run `python python/color_tracking.py`.
+
+Check mechanical clearances and calibrate drop zones before operating with objects. The software pause is not a power cutoff. Keep hands clear of moving parts.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| Space | Toggle tracking |
+| P | Start one pick-and-place sequence |
+| 0 | Automatic color selection |
+| 1 / 2 / 3 | Select red / green / blue |
+| B | Test the selected drop zone without an object |
+| R | Test shoulder and elbow retraction |
+| X | Pause motion; servos remain powered |
+| Q | Exit |
+
+Automatic color selection does not mean fully autonomous sorting. The operator initiates each pick-and-place cycle. The published code uses the supplied final semi-autonomous configuration; the report also documents earlier experimental configurations.
+
+The English source files translate identifiers, comments and interface messages. The diagnostic serial messages are translated consistently in both programs; use the paired versions. Physical hardware has not been retested after translation.
