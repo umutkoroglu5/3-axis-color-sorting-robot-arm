@@ -78,3 +78,17 @@ Check mechanical clearances and calibrate drop zones before operating with objec
 Automatic color selection does not mean fully autonomous sorting. The operator initiates each pick-and-place cycle. The published code uses the supplied final semi-autonomous configuration; the report also documents earlier experimental configurations.
 
 The English source files translate identifiers, comments and interface messages. The diagnostic serial messages are translated consistently in both programs; use the paired versions. Physical hardware has not been retested after translation.
+
+## Technical documentation and offline tests
+
+![Conceptual wiring overview](docs/assets/wiring-overview.svg)
+
+See the [hardware setup and serial protocol](docs/hardware-and-protocol.md) for pin assignments, calibration and command details.
+
+Run the offline synthetic-image and controller tests with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+These tests cover HSV detection, noise filtering, largest-target selection, occlusion handling and pick-and-place command generation. They do not verify physical motion, electrical safety or grasp success. Test execution has not yet been verified in this repository.
